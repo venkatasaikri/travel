@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --animate-in: animate-in 0.5s ease-out;
+  --fade-in: fade-in 0.5s ease-out;
+  --zoom-in: zoom-in 0.5s ease-out;
+}
+
+@layer utilities {
+  .animate-in {
+    animation-name: enter;
+    animation-duration: 0.5s;
+    animation-fill-mode: forwards;
+  }
+  .fade-in {
+    opacity: 0;
+    animation-name: fadeIn;
+  }
+  .zoom-in {
+    transform: scale(0.95);
+    animation-name: zoomIn;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes zoomIn {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+}
+
+/* Base styles to remove default Next.js dark mode enforcement that clashes with our theme */
+:root {
+  --background: #f8fafc; /* slate-50 */
+  --foreground: #0f172a; /* slate-900 */
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
